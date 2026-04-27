@@ -7,7 +7,7 @@ export default function HeroSection() {
       <div className="max-w-7xl mx-auto w-full">
 
         {/* Top label */}
-        <div className="flex items-center gap-3 mb-10">
+        <div className="flex items-center gap-3 mt-3 mb-10">
           <span className="w-8 h-px bg-[#ff4500]" />
           <span className="text-[#ff4500] text-xs tracking-[0.4em] uppercase font-medium">
             Members Only

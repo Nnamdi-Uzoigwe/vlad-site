@@ -807,3 +807,123 @@ export const ORDER_STATUS_COLORS: Record<OrderStatus, string> = {
   delivered: "text-[#22c55e] border-[#22c55e]",
   cancelled: "text-[#4a4a4a] border-[#4a4a4a]",
 };
+
+
+// ── Add these to your @/constants/index.ts ──────────────────────────
+
+export type AdminUserStatus = "pending" | "approved" | "rejected";
+export type AdminOrderStatus = "pending" | "processing" | "shipped" | "delivered" | "cancelled";
+
+export interface AdminUser {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  plan: string;
+  status: AdminUserStatus;
+  referralCode?: string;
+  appliedAt: string;
+  approvedAt?: string;
+  accessCode?: string;
+  totalOrders: number;
+  totalSpent: number;
+}
+
+export interface AdminOrder {
+  id: string;
+  reference: string;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  date: string;
+  status: AdminOrderStatus;
+  total: number;
+  items: { name: string; variant: string; qty: number; price: number }[];
+}
+
+export interface AdminProduct {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  tag: string;
+  inStock: boolean;
+  visible: boolean;
+  createdAt: string;
+}
+
+export interface AdminBlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  date: string;
+  published: boolean;
+}
+
+export interface AdminStats {
+  totalUsers: number;
+  activeMembers: number;
+  pendingApprovals: number;
+  totalOrders: number;
+  totalRevenue: number;
+}
+
+// ── Mock Data ────────────────────────────────────────────────────────
+
+export const ADMIN_STATS: AdminStats = {
+  totalUsers: 1248,
+  activeMembers: 1102,
+  pendingApprovals: 17,
+  totalOrders: 8943,
+  totalRevenue: 1284750,
+};
+
+export const ADMIN_USERS: AdminUser[] = [
+  { id: "u1", fullName: "Marcus Osei", email: "marcus@example.com", phone: "+1 202 555 0101", plan: "Member", status: "pending", appliedAt: "April 25, 2025", totalOrders: 0, totalSpent: 0 },
+  { id: "u2", fullName: "Zara Lindqvist", email: "zara@example.com", phone: "+44 7700 900123", plan: "Elite", status: "pending", referralCode: "VLAD-FR34", appliedAt: "April 24, 2025", totalOrders: 0, totalSpent: 0 },
+  { id: "u3", fullName: "Aiden Nakamura", email: "aiden@example.com", phone: "+81 90 1234 5678", plan: "Starter", status: "pending", appliedAt: "April 23, 2025", totalOrders: 0, totalSpent: 0 },
+  { id: "u4", fullName: "Priya Menon", email: "priya@example.com", phone: "+91 98765 43210", plan: "Member", status: "approved", appliedAt: "March 10, 2025", approvedAt: "March 12, 2025", accessCode: "VLAD-9X12-MN88", totalOrders: 7, totalSpent: 1843 },
+  { id: "u5", fullName: "Leon Beaumont", email: "leon@example.com", phone: "+33 6 12 34 56 78", plan: "Elite", status: "approved", appliedAt: "February 5, 2025", approvedAt: "February 6, 2025", accessCode: "VLAD-2K77-QR19", totalOrders: 22, totalSpent: 8430 },
+  { id: "u6", fullName: "Fatima Al-Rashid", email: "fatima@example.com", phone: "+971 50 123 4567", plan: "Starter", status: "rejected", appliedAt: "April 20, 2025", totalOrders: 0, totalSpent: 0 },
+];
+
+export const ADMIN_ORDERS: AdminOrder[] = [
+  { id: "ao1", reference: "VLD-20250422-005", userId: "u5", userName: "Leon Beaumont", userEmail: "leon@example.com", date: "April 22, 2025", status: "processing", total: 420, items: [{ name: "Phantom Parka", variant: "L", qty: 1, price: 420 }] },
+  { id: "ao2", reference: "VLD-20250420-004", userId: "u4", userName: "Priya Menon", userEmail: "priya@example.com", date: "April 20, 2025", status: "shipped", total: 374, items: [{ name: "Obsidian Jacket", variant: "M", qty: 1, price: 279 }, { name: "Steel Card Wallet", variant: "Matte Black", qty: 1, price: 89 }, { name: "Monolith Candle", variant: "Single", qty: 1, price: 68 }] },
+  { id: "ao3", reference: "VLD-20250418-003", userId: "u5", userName: "Leon Beaumont", userEmail: "leon@example.com", date: "April 18, 2025", status: "delivered", total: 540, items: [{ name: "Chrome Series Watch", variant: "42mm", qty: 1, price: 540 }] },
+  { id: "ao4", reference: "VLD-20250410-002", userId: "u4", userName: "Priya Menon", userEmail: "priya@example.com", date: "April 10, 2025", status: "delivered", total: 415, items: [{ name: "Brutalist Sneaker", variant: "UK 9", qty: 1, price: 320 }, { name: "Midnight Tote", variant: "Black", qty: 1, price: 95 }] },
+  { id: "ao5", reference: "VLD-20250405-001", userId: "u5", userName: "Leon Beaumont", userEmail: "leon@example.com", date: "April 5, 2025", status: "cancelled", total: 95, items: [{ name: "Void Crew Neck", variant: "L", qty: 1, price: 95 }] },
+];
+
+export const ADMIN_PRODUCTS: AdminProduct[] = [
+  { id: "1", name: "Obsidian Jacket", category: "Apparel", price: 279, tag: "New Arrival", inStock: true, visible: true, createdAt: "April 20, 2025" },
+  { id: "2", name: "Chrome Series Watch", category: "Accessories", price: 540, tag: "Members Pick", inStock: true, visible: true, createdAt: "March 14, 2025" },
+  { id: "3", name: "Midnight Tote", category: "Accessories", price: 145, tag: "Limited", inStock: true, visible: true, createdAt: "February 28, 2025" },
+  { id: "4", name: "Brutalist Sneaker", category: "Footwear", price: 320, tag: "Exclusive", inStock: true, visible: true, createdAt: "January 10, 2025" },
+  { id: "5", name: "Void Crew Neck", category: "Apparel", price: 95, tag: "New Arrival", inStock: true, visible: true, createdAt: "April 22, 2025" },
+  { id: "6", name: "Monolith Candle", category: "Lifestyle", price: 68, tag: "Members Pick", inStock: true, visible: false, createdAt: "March 1, 2025" },
+  { id: "7", name: "Steel Card Wallet", category: "Accessories", price: 89, tag: "New Arrival", inStock: true, visible: true, createdAt: "April 18, 2025" },
+  { id: "8", name: "Phantom Parka", category: "Apparel", price: 420, tag: "Limited", inStock: true, visible: true, createdAt: "February 5, 2025" },
+];
+
+export const ADMIN_BLOG_POSTS: AdminBlogPost[] = [
+  { id: "b1", title: "Welcome to VLAD Store", slug: "welcome-to-vlad-store", category: "Announcements", date: "April 18, 2025", published: true },
+  { id: "b2", title: "How Membership Works", slug: "how-membership-works", category: "Membership", date: "April 20, 2025", published: true },
+  { id: "b3", title: "What We Carry", slug: "what-we-carry", category: "Catalogue", date: "April 22, 2025", published: true },
+  { id: "b4", title: "Elite Access — What It Means", slug: "elite-access", category: "Membership", date: "April 25, 2025", published: false },
+];
+
+export const ADMIN_ORDER_STATUS_COLORS: Record<AdminOrderStatus, string> = {
+  pending: "text-[#d4af37] border-[#d4af37]",
+  processing: "text-[#4a9eff] border-[#4a9eff]",
+  shipped: "text-[#ff4500] border-[#ff4500]",
+  delivered: "text-[#22c55e] border-[#22c55e]",
+  cancelled: "text-[#4a4a4a] border-[#4a4a4a]",
+};
+
+export const ADMIN_USER_STATUS_COLORS: Record<AdminUserStatus, string> = {
+  pending: "text-[#d4af37] border-[#d4af37]",
+  approved: "text-[#22c55e] border-[#22c55e]",
+  rejected: "text-red-500 border-red-500",
+};
